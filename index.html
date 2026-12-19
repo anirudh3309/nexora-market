@@ -4,177 +4,235 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NEXORA MARKET — Discover products, shop smarter and sell with confidence.">
-  <title>NEXORA MARKET — Discover More.</title>
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="NEXORA — A new perspective on discovering and shopping.">
+  <title>NEXORA — Beyond Ordinary.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="announcement">
-    <span>THE NEW WAY TO SHOP.</span>
-    <span>Discover. Connect. Trade.</span>
+  <div class="topbar">
+    <span>NEXORA TECHNOLOGIES</span>
+    <span>THE FUTURE OF DISCOVERY <span class="top-dot">●</span></span>
   </div>
 
   <header class="header">
-    <a class="logo" href="#">
-      NEXORA<span>.</span>
-      <small>MARKET</small>
-    </a>
+    <a href="#home" class="brand">NEXORA<span>®</span></a>
 
     <nav class="nav" id="nav">
       <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-      <a href="#categories">Categories</a>
-      <a href="#sell">Become a seller</a>
+      <a href="#discover">Discover</a>
+      <a href="#categories">Collections</a>
+      <a href="#sell">Sell with us</a>
     </nav>
 
-    <div class="header-actions">
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
-      <button class="cart-button" id="openCart">
-        Bag <span id="cartCount">0</span>
-      </button>
-      <button class="menu-button" id="menuToggle" aria-label="Open menu">☰</button>
+    <div class="header-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Change theme">◐</button>
+      <button class="bag-btn" id="openCart">BAG <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
     </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="live-dot"></span> YOUR MARKETPLACE, REIMAGINED</div>
-        <h1>Discover more.<br><span>Live better.</span></h1>
-        <p>One destination for exceptional finds. Explore products, discover independent sellers and find something worth keeping.</p>
-        <div class="hero-actions">
-          <a class="primary-btn" href="#explore">Explore marketplace ↗</a>
-          <a class="text-btn" href="#sell">Start selling →</a>
+      <div class="hero-left">
+        <div class="hero-kicker">
+          <span class="hero-line"></span>
+          A NEW WORLD OF POSSIBILITIES
         </div>
-        <div class="hero-proof">
-          <div class="avatar-stack"><i>N</i><i>X</i><i>M</i></div>
-          <span>A fresh marketplace experience.</span>
+
+        <h1>Beyond<br>the <span>ordinary.</span></h1>
+
+        <p class="hero-description">
+          Discover exceptional products. Connect with independent sellers.
+          Experience a marketplace built around what comes next.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#discover" class="main-button">Explore NEXORA <span>↗</span></a>
+          <a href="#sell" class="secondary-button">Become a seller</a>
+        </div>
+
+        <div class="hero-bottom">
+          <span>01 — DISCOVER</span>
+          <span>DESIGNED FOR WHAT'S NEXT.</span>
         </div>
       </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1100&q=85" alt="Premium watch product">
-        <div class="floating-card">
-          <span>THE DAILY FIND</span>
-          <strong>Find your next favourite.</strong>
-          <small>Explore the collection ↗</small>
+
+      <div class="hero-right">
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=90"
+            alt="Premium watch"
+          >
+          <div class="image-overlay"></div>
+          <span class="image-index">N° 001 / THE DISCOVERY</span>
+          <div class="hero-image-caption">
+            <span>OBJECTS WORTH DISCOVERING</span>
+            <strong>Find your next favourite.</strong>
+          </div>
         </div>
-        <div class="hero-number">01 / DISCOVER</div>
+        <div class="hero-side-note">DISCOVER / CONNECT / EXPERIENCE</div>
       </div>
     </section>
 
-    <section class="ticker">
-      <div>DISCOVER <span>✳</span> SHOP <span>✳</span> SELL <span>✳</span> CONNECT <span>✳</span> DISCOVER <span>✳</span> SHOP <span>✳</span> SELL <span>✳</span></div>
+    <section class="marquee">
+      <div>
+        DISCOVER DIFFERENT <span>✳</span>
+        SHOP DIFFERENT <span>✳</span>
+        THINK DIFFERENT <span>✳</span>
+        DISCOVER DIFFERENT <span>✳</span>
+        SHOP DIFFERENT <span>✳</span>
+      </div>
     </section>
 
-    <section class="categories-section" id="categories">
-      <div class="section-heading">
+    <section class="intro" id="categories">
+      <div>
+        <span class="section-label">01 / THE COLLECTIONS</span>
+        <h2>Find your<br>kind of <span>different.</span></h2>
+      </div>
+      <p>
+        From everyday essentials to unexpected discoveries.
+        Explore a world of products selected to inspire.
+      </p>
+    </section>
+
+    <section class="collection-grid">
+      <a href="#discover" class="collection collection-large" data-collection="Technology">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=85" alt="Technology collection">
+        <div class="collection-overlay">
+          <span>01 / INNOVATION</span>
+          <h3>Technology.</h3>
+          <span class="collection-link">Explore collection ↗</span>
+        </div>
+      </a>
+
+      <a href="#discover" class="collection" data-collection="Fashion">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Fashion collection">
+        <div class="collection-overlay">
+          <span>02 / EXPRESSION</span>
+          <h3>Fashion.</h3>
+          <span class="collection-link">Explore collection ↗</span>
+        </div>
+      </a>
+
+      <a href="#discover" class="collection" data-collection="Lifestyle">
+        <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=85" alt="Lifestyle collection">
+        <div class="collection-overlay">
+          <span>03 / EVERYDAY</span>
+          <h3>Lifestyle.</h3>
+          <span class="collection-link">Explore collection ↗</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="discover" id="discover">
+      <div class="discover-heading">
         <div>
-          <span class="eyebrow">CURATED FOR YOU</span>
-          <h2>Explore categories<span>.</span></h2>
+          <span class="section-label">02 / THE MARKETPLACE</span>
+          <h2>Curated <span>discoveries.</span></h2>
         </div>
-        <p>Find what you're looking for.<br>And what you weren't.</p>
+        <span class="discover-note">GOOD FINDS. NEW PERSPECTIVES.</span>
       </div>
-      <div class="category-grid">
-        <button class="category-card active" data-category="All"><span>✳</span><strong>Everything</strong><small>Explore all</small></button>
-        <button class="category-card" data-category="Technology"><span>⌘</span><strong>Technology</strong><small>Smart finds</small></button>
-        <button class="category-card" data-category="Fashion"><span>◈</span><strong>Fashion</strong><small>Wear your style</small></button>
-        <button class="category-card" data-category="Lifestyle"><span>⌂</span><strong>Lifestyle</strong><small>Everyday living</small></button>
-        <button class="category-card" data-category="Accessories"><span>◇</span><strong>Accessories</strong><small>Little details</small></button>
+
+      <div class="market-controls">
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All products</button>
+          <button class="filter" data-category="Technology">Technology</button>
+          <button class="filter" data-category="Fashion">Fashion</button>
+          <button class="filter" data-category="Lifestyle">Lifestyle</button>
+          <button class="filter" data-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="search-sort">
+          <input id="searchInput" type="search" placeholder="Search discoveries..." aria-label="Search products">
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to high</option>
+            <option value="high">Price: High to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
       </div>
+
+      <div class="products-grid" id="productGrid"></div>
+      <p id="emptyState" class="empty-state" hidden>No discoveries found. Try another search.</p>
     </section>
 
-    <section class="market-section" id="explore">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">THE MARKETPLACE</span>
-          <h2>Worth discovering<span>.</span></h2>
-        </div>
-        <span class="product-total" id="productTotal">FEATURED FINDS</span>
+    <section class="sell-section" id="sell">
+      <div class="sell-visual">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Modern creative workspace">
+        <span>THE NEXORA SELLER STUDIO / 001</span>
       </div>
 
-      <div class="market-tools">
-        <label class="search-box">
-          <span>⌕</span>
-          <input type="search" id="searchInput" placeholder="Search products, brands..." aria-label="Search products">
-        </label>
-        <select id="sortSelect" aria-label="Sort products">
-          <option value="featured">Sort: Featured</option>
-          <option value="low">Price: Low to high</option>
-          <option value="high">Price: High to low</option>
-          <option value="az">Name: A to Z</option>
-        </select>
-      </div>
-
-      <div class="product-grid" id="productGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>No products found. Try another search.</p>
-    </section>
-
-    <section class="seller-section" id="sell">
-      <div class="seller-copy">
-        <span class="eyebrow">FOR THE NEXT GENERATION OF SELLERS</span>
-        <h2>Have something<br>worth selling<span>?</span></h2>
-        <p>Bring your products to NEXORA. Share your ideas, showcase your collection and take your first step into online selling.</p>
-        <a href="#sellerForm" class="primary-btn">Become a seller ↗</a>
-      </div>
-      <div class="seller-panel">
-        <span class="panel-tag">NEXORA / SELLER STUDIO</span>
-        <div class="seller-symbol">N<span>+</span></div>
-        <h3>Your next chapter starts here.</h3>
-        <p>Showcase your products. Build your presence.</p>
-        <div class="seller-line"><span>01 — Apply</span><span>02 — Get reviewed</span><span>03 — Get started</span></div>
+      <div class="sell-copy">
+        <span class="section-label">03 / YOUR NEXT CHAPTER</span>
+        <h2>Make room<br>for <span>possibility.</span></h2>
+        <p>
+          Have a product worth sharing? Join the NEXORA seller community
+          and introduce your collection to a new audience.
+        </p>
+        <a href="#sellerForm" class="main-button">Start your application ↗</a>
       </div>
     </section>
 
     <section class="seller-form-section" id="sellerForm">
       <div>
-        <span class="eyebrow">SELL WITH NEXORA</span>
-        <h2>Let's get you<br>started<span>.</span></h2>
-        <p>Submit your interest in joining our seller community.</p>
+        <span class="section-label">04 / SELLER APPLICATION</span>
+        <h2>Let's make<br>something <span>happen.</span></h2>
       </div>
+
       <form id="sellerFormElement">
-        <label>Your name<input name="name" required maxlength="70" placeholder="Enter your name"></label>
-        <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
-        <label>What do you want to sell?<input name="product" required maxlength="100" placeholder="e.g. Electronics, clothing"></label>
-        <label>Tell us about your products<textarea name="details" rows="3" maxlength="500" placeholder="A little about your products..."></textarea></label>
-        <button type="submit" class="primary-btn">Submit application ↗</button>
-        <p class="form-message" id="formMessage" role="status"></p>
+        <label>Name
+          <input name="name" required maxlength="70" placeholder="Your name">
+        </label>
+        <label>Email
+          <input name="email" type="email" required placeholder="Your email address">
+        </label>
+        <label>Product category
+          <input name="product" required maxlength="100" placeholder="What do you sell?">
+        </label>
+        <label>About your products
+          <textarea name="details" rows="4" maxlength="500" placeholder="Tell us about your collection"></textarea>
+        </label>
+        <button class="main-button" type="submit">Submit application ↗</button>
+        <p id="formMessage" role="status"></p>
       </form>
     </section>
 
-    <section class="closing">
-      <span class="eyebrow">THE WORLD IS FULL OF GREAT FINDS.</span>
-      <h2>Go find yours<span>.</span></h2>
-      <a class="primary-btn" href="#explore">Explore NEXORA ↗</a>
+    <section class="final-section">
+      <span>THE NEXT DISCOVERY IS YOURS.</span>
+      <h2>Think beyond.</h2>
+      <a href="#discover" class="main-button">Enter NEXORA ↗</a>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="logo" href="#">NEXORA<span>.</span><small>MARKET</small></a>
-    <p>Discover more. Live better.</p>
-    <span>© 2026 NEXORA TECHNOLOGIES. A student-built marketplace prototype.</span>
+    <div class="footer-brand">NEXORA<span>®</span></div>
+    <p>A new perspective on discovering.</p>
+    <span>© 2026 NEXORA TECHNOLOGIES. FRONTEND PROTOTYPE.</span>
   </footer>
 
   <div class="overlay" id="overlay"></div>
 
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
-    <div class="drawer-heading">
-      <div><span class="eyebrow">YOUR SELECTION</span><h2>Your bag<span>.</span></h2></div>
-      <button class="close-btn" id="closeCart" aria-label="Close bag">×</button>
+    <div class="drawer-header">
+      <h2>Your bag<span>.</span></h2>
+      <button id="closeCart" class="close-btn" aria-label="Close bag">×</button>
     </div>
     <div id="cartItems" class="cart-items"></div>
-    <div class="cart-bottom">
+    <div class="cart-footer">
       <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
-      <p>Demo checkout — no payment will be collected.</p>
-      <button class="primary-btn" id="checkoutButton">Continue ↗</button>
+      <p>Demo checkout. No payment is collected.</p>
+      <button id="checkoutButton" class="main-button">Continue ↗</button>
     </div>
   </aside>
 
   <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
-    <button class="close-btn modal-close" id="closeModal" aria-label="Close details">×</button>
+    <button id="closeModal" class="close-btn modal-close" aria-label="Close details">×</button>
     <div id="modalContent"></div>
   </div>
 
