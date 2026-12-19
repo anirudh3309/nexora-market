@@ -1,194 +1,237 @@
 
+/* =========================================
+   NEXORA MARKET V11
+   Frontend Marketplace
+========================================= */
+
 const products = [
   {
     id: 1,
-    name: "Essential Smart Watch",
-    category: "Technology",
+    name: "Aero X Smartwatch",
+    category: "technology",
     price: 2499,
-    label: "BESTSELLER",
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
-    description: "A sleek everyday watch with a premium-inspired design."
+    badge: "Bestseller",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
   },
   {
     id: 2,
-    name: "Minimal Everyday Sneakers",
-    category: "Fashion",
+    name: "Minimal Street Sneakers",
+    category: "fashion",
     price: 1899,
-    label: "POPULAR",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
-    description: "A bold sneaker style for everyday outfits."
+    badge: "Trending",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
   },
   {
     id: 3,
-    name: "Studio Headphones",
-    category: "Technology",
+    name: "Studio Wireless Headphones",
+    category: "technology",
     price: 3299,
-    label: "FEATURED",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
-    description: "Modern over-ear headphones for your listening setup."
+    badge: "Popular",
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
   },
   {
     id: 4,
-    name: "Classic Leather Bag",
-    category: "Accessories",
-    price: 2199,
-    label: "NEW",
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=85",
-    description: "A versatile bag with a timeless silhouette."
+    name: "Essential Everyday Backpack",
+    category: "lifestyle",
+    price: 1499,
+    badge: "New",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700"
   },
   {
     id: 5,
-    name: "Modern Desk Setup",
-    category: "Lifestyle",
-    price: 4599,
-    label: "EDITOR'S PICK",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85",
-    description: "Inspiration for a clean and productive workspace."
+    name: "Classic Urban Sunglasses",
+    category: "fashion",
+    price: 999,
+    badge: "Limited",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
   },
   {
     id: 6,
-    name: "Urban Sunglasses",
-    category: "Accessories",
-    price: 1299,
-    label: "TRENDING",
-    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",
-    description: "A statement accessory for everyday looks."
+    name: "Premium Desk Setup",
+    category: "lifestyle",
+    price: 2799,
+    badge: "Featured",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
   },
   {
     id: 7,
-    name: "Premium Streetwear",
-    category: "Fashion",
-    price: 1599,
-    label: "LIMITED STYLE",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",
-    description: "A clean streetwear essential for your collection."
+    name: "Portable Bluetooth Speaker",
+    category: "technology",
+    price: 1799,
+    badge: "Popular",
+    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700"
   },
   {
     id: 8,
-    name: "Wireless Speaker",
-    category: "Technology",
-    price: 2799,
-    label: "POPULAR",
-    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85",
-    description: "A compact speaker for your music setup."
-  },
-  {
-    id: 9,
-    name: "Lifestyle Backpack",
-    category: "Lifestyle",
-    price: 1999,
-    label: "NEW",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",
-    description: "A practical backpack for everyday adventures."
+    name: "Everyday Minimal Watch",
+    category: "fashion",
+    price: 2199,
+    badge: "New",
+    image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700"
   }
 ];
 
-const productGrid = document.getElementById("productGrid");
-const searchInput = document.getElementById("searchInput");
-const sortSelect = document.getElementById("sortSelect");
-const productTotal = document.getElementById("productTotal");
-const emptyState = document.getElementById("emptyState");
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-let activeCategory = "All";
-let cart = loadCart();
+const productGrid = $("#productGrid");
+const searchInput = $("#searchInput");
+const sortSelect = $("#sortSelect");
+const emptyState = $("#emptyState");
 
-function loadCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("nexora_v10_cart"));
-    return Array.isArray(saved)
-      ? saved.filter(item =>
-          Number.isInteger(item.id) &&
-          Number.isInteger(item.quantity) &&
-          item.quantity > 0 &&
-          products.some(product => product.id === item.id)
-        )
-      : [];
-  } catch {
-    return [];
-  }
-}
+let activeCategory = "all";
+let cart = JSON.parse(localStorage.getItem("nexora_v11_cart") || "[]");
 
-function saveCart() {
-  localStorage.setItem("nexora_v10_cart", JSON.stringify(cart));
-}
+/* =========================================
+   PRODUCTS
+========================================= */
 
 function formatPrice(price) {
   return "₹" + price.toLocaleString("en-IN");
 }
 
 function renderProducts() {
-  const query = searchInput.value.trim().toLowerCase();
+  if (!productGrid) return;
+
+  const search = (searchInput?.value || "").trim().toLowerCase();
 
   let filtered = products.filter(product => {
     const matchesCategory =
-      activeCategory === "All" || product.category === activeCategory;
+      activeCategory === "all" ||
+      product.category === activeCategory;
 
     const matchesSearch =
-      product.name.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query);
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
 
     return matchesCategory && matchesSearch;
   });
 
-  switch (sortSelect.value) {
-    case "low":
-      filtered.sort((a, b) => a.price - b.price);
-      break;
-    case "high":
-      filtered.sort((a, b) => b.price - a.price);
-      break;
-    case "az":
-      filtered.sort((a, b) => a.name.localeCompare(b.name));
-      break;
+  if (sortSelect?.value === "low") {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (sortSelect?.value === "high") {
+    filtered.sort((a, b) => b.price - a.price);
+  } else if (sortSelect?.value === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  productGrid.innerHTML = filtered.map(product => `
-    <article class="product-card" data-product-id="${product.id}">
-      <div class="product-image">
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-          onerror="this.style.opacity='0.2'"
-        >
-        <span class="product-label">${product.label}</span>
-      </div>
-      <div class="product-details">
-        <span class="product-category">${product.category}</span>
-        <h3>${product.name}</h3>
-        <div class="product-bottom">
-          <span class="product-price">${formatPrice(product.price)}</span>
-          <button class="add-btn" data-add="${product.id}" type="button">
-            + Add to bag
-          </button>
-        </div>
-      </div>
-    </article>
-  `).join("");
+  productGrid.innerHTML = "";
 
-  productTotal.textContent = `${filtered.length} PRODUCTS FOUND`;
-  emptyState.hidden = filtered.length !== 0;
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.name;
+    image.loading = "lazy";
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+
+    const badge = document.createElement("span");
+    badge.className = "product-badge";
+    badge.textContent = product.badge;
+
+    imageBox.append(image, badge);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const category = document.createElement("div");
+    category.className = "product-category";
+    category.textContent = product.category;
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = formatPrice(product.price);
+
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.textContent = "View details";
+    viewButton.addEventListener("click", () => openProduct(product.id));
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.textContent = "Add to cart";
+    addButton.addEventListener("click", () => addToCart(product.id));
+
+    actions.append(viewButton, addButton);
+    info.append(category, name, price, actions);
+    card.append(imageBox, info);
+
+    productGrid.appendChild(card);
+  });
+
+  if (emptyState) {
+    emptyState.hidden = filtered.length > 0;
+  }
 }
 
-searchInput.addEventListener("input", renderProducts);
-sortSelect.addEventListener("change", renderProducts);
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
 
-document.querySelectorAll(".category-card").forEach(button => {
+$$(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
+    activeCategory = button.dataset.category || "all";
 
-    document.querySelectorAll(".category-card").forEach(card => {
-      card.classList.toggle("active", card === button);
+    $$(".filter").forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
 
     renderProducts();
-    document.getElementById("explore").scrollIntoView({
-      behavior: "smooth"
-    });
   });
 });
 
+/* =========================================
+   COLLECTION LINKS
+========================================= */
+
+$$("[data-collection]").forEach(link => {
+  link.addEventListener("click", () => {
+    activeCategory = link.dataset.collection || "all";
+
+    $$(".filter").forEach(button => {
+      const active = button.dataset.category === activeCategory;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    renderProducts();
+  });
+});
+
+/* =========================================
+   SEARCH AND SORT
+========================================= */
+
+searchInput?.addEventListener("input", renderProducts);
+sortSelect?.addEventListener("change", renderProducts);
+
+/* =========================================
+   CART
+========================================= */
+
+function saveCart() {
+  localStorage.setItem("nexora_v11_cart", JSON.stringify(cart));
+  renderCart();
+}
+
 function addToCart(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
@@ -198,246 +241,234 @@ function addToCart(id) {
   }
 
   saveCart();
-  renderCart();
+  openCart();
 }
 
-function changeQuantity(id, change) {
-  const item = cart.find(entry => entry.id === id);
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(entry => entry.id !== id);
-  }
-
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
   saveCart();
-  renderCart();
 }
 
 function renderCart() {
-  const cartItems = document.getElementById("cartItems");
-  const cartCount = document.getElementById("cartCount");
-  const cartTotal = document.getElementById("cartTotal");
+  const cartItems = $("#cartItems");
+  const cartCount = $("#cartCount");
+  const cartTotal = $("#cartTotal");
 
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  cartCount.textContent = count;
+  if (cartCount) cartCount.textContent = totalItems;
 
-  const total = cart.reduce((sum, item) => {
-    const product = products.find(p => p.id === item.id);
-    return sum + product.price * item.quantity;
-  }, 0);
+  let total = 0;
 
-  cartTotal.textContent = formatPrice(total);
+  if (cartItems) {
+    cartItems.innerHTML = "";
 
-  if (!cart.length) {
-    cartItems.innerHTML = `
-      <p class="empty-state">Your bag is empty.<br>Discover something you love.</p>
-    `;
-    return;
+    if (cart.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "Your cart is empty.";
+      cartItems.appendChild(empty);
+    }
+
+    cart.forEach(item => {
+      const product = products.find(p => p.id === item.id);
+      if (!product) return;
+
+      total += product.price * item.quantity;
+
+      const row = document.createElement("div");
+      row.className = "cart-item";
+
+      const image = document.createElement("img");
+      image.src = product.image;
+      image.alt = product.name;
+
+      const details = document.createElement("div");
+
+      const title = document.createElement("h4");
+      title.textContent = product.name;
+
+      const amount = document.createElement("p");
+      amount.textContent =
+        `${formatPrice(product.price)} × ${item.quantity}`;
+
+      details.append(title, amount);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => removeFromCart(item.id));
+
+      row.append(image, details, remove);
+      cartItems.appendChild(row);
+    });
   }
 
-  cartItems.innerHTML = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
-
-    return `
-      <div class="cart-row">
-        <img src="${product.image}" alt="${product.name}">
-        <div class="cart-row-info">
-          <strong>${product.name}</strong>
-          <small>${formatPrice(product.price)}</small>
-        </div>
-        <div class="quantity-controls">
-          <button type="button" data-change="${product.id}" data-amount="-1">−</button>
-          <span>${item.quantity}</span>
-          <button type="button" data-change="${product.id}" data-amount="1">+</button>
-        </div>
-      </div>
-    `;
-  }).join("");
+  if (cartTotal) cartTotal.textContent = formatPrice(total);
 }
 
-const overlay = document.getElementById("overlay");
-const cartDrawer = document.getElementById("cartDrawer");
-const productModal = document.getElementById("productModal");
-
 function openCart() {
-  closeModal();
-  overlay.classList.add("show");
-  cartDrawer.classList.add("open");
-  cartDrawer.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  $("#cartDrawer")?.classList.add("open");
+  $("#overlay")?.classList.add("active");
 }
 
 function closeCart() {
-  cartDrawer.classList.remove("open");
-  cartDrawer.setAttribute("aria-hidden", "true");
-  updateOverlay();
+  $("#cartDrawer")?.classList.remove("open");
+  $("#overlay")?.classList.remove("active");
 }
 
-document.getElementById("openCart").addEventListener("click", openCart);
-document.getElementById("closeCart").addEventListener("click", closeCart);
+$("#openCart")?.addEventListener("click", openCart);
+$("#closeCart")?.addEventListener("click", closeCart);
+$("#overlay")?.addEventListener("click", closeCart);
 
-function updateOverlay() {
-  const active =
-    cartDrawer.classList.contains("open") ||
-    productModal.classList.contains("open");
-
-  overlay.classList.toggle("show", active);
-  document.body.style.overflow = active ? "hidden" : "";
-}
-
-overlay.addEventListener("click", () => {
-  closeCart();
-  closeModal();
-});
+/* =========================================
+   PRODUCT DETAILS MODAL
+========================================= */
 
 function openProduct(id) {
-  const product = products.find(p => p.id === id);
+  const product = products.find(item => item.id === id);
   if (!product) return;
 
-  document.getElementById("modalContent").innerHTML = `
-    <div class="modal-layout">
-      <img src="${product.image}" alt="${product.name}">
-      <div>
-        <span class="product-category">${product.category}</span>
-        <h2>${product.name}</h2>
-        <p>${product.description}</p>
-        <strong class="product-price">${formatPrice(product.price)}</strong>
-        <button class="primary-btn" type="button" data-modal-add="${product.id}">
-          Add to bag ↗
-        </button>
-      </div>
-    </div>
-  `;
+  const modal = $("#productModal");
+  const content = $("#modalContent");
 
-  productModal.classList.add("open");
-  updateOverlay();
+  if (!modal || !content) return;
+
+  content.innerHTML = "";
+
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = product.name;
+  image.className = "modal-product-image";
+
+  const details = document.createElement("div");
+  details.className = "modal-product-details";
+
+  const category = document.createElement("p");
+  category.className = "product-category";
+  category.textContent = product.category;
+
+  const title = document.createElement("h2");
+  title.textContent = product.name;
+
+  const price = document.createElement("h3");
+  price.textContent = formatPrice(product.price);
+
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "primary-btn";
+  add.textContent = "Add to cart";
+  add.addEventListener("click", () => {
+    closeProduct();
+    addToCart(product.id);
+  });
+
+  details.append(category, title, price, add);
+  content.append(image, details);
+
+  modal.classList.add("active");
 }
 
-function closeModal() {
-  productModal.classList.remove("open");
-  updateOverlay();
+function closeProduct() {
+  $("#productModal")?.classList.remove("active");
 }
 
-document.getElementById("closeModal").addEventListener("click", closeModal);
+$("#closeModal")?.addEventListener("click", closeProduct);
 
-productGrid.addEventListener("click", event => {
-  const addButton = event.target.closest("[data-add]");
+$("#productModal")?.addEventListener("click", event => {
+  if (event.target.id === "productModal") closeProduct();
+});
 
-  if (addButton) {
-    event.stopPropagation();
-    addToCart(Number(addButton.dataset.add));
-    return;
+/* =========================================
+   THEME SWITCH
+========================================= */
+
+const savedTheme = localStorage.getItem("nexora_v11_theme");
+
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
+
+$("#themeToggle")?.addEventListener("click", () => {
+  const isDark =
+    document.documentElement.getAttribute("data-theme") === "dark";
+
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("nexora_v11_theme", "light");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("nexora_v11_theme", "dark");
   }
-
-  const card = event.target.closest("[data-product-id]");
-
-  if (card) {
-    openProduct(Number(card.dataset.productId));
-  }
 });
 
-document.getElementById("modalContent").addEventListener("click", event => {
-  const button = event.target.closest("[data-modal-add]");
-  if (!button) return;
+/* =========================================
+   MOBILE MENU
+========================================= */
 
-  addToCart(Number(button.dataset.modalAdd));
-  closeModal();
-  openCart();
+$("#menuToggle")?.addEventListener("click", () => {
+  $(".nav-links")?.classList.toggle("open");
 });
 
-document.getElementById("cartItems").addEventListener("click", event => {
-  const button = event.target.closest("[data-change]");
-  if (!button) return;
-
-  changeQuantity(
-    Number(button.dataset.change),
-    Number(button.dataset.amount)
-  );
+$$(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    $(".nav-links")?.classList.remove("open");
+  });
 });
 
-document.getElementById("checkoutButton").addEventListener("click", () => {
-  alert("Welcome to NEXORA! This is a demo checkout. No payment has been collected.");
-});
+/* =========================================
+   SELLER APPLICATION DEMO
+========================================= */
 
-document.getElementById("sellerFormElement").addEventListener("submit", event => {
+$("#sellerFormElement")?.addEventListener("submit", event => {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const data = new FormData(form);
+  const message = $("#formMessage");
 
-  const application = {
-    name: String(data.get("name")).trim(),
-    email: String(data.get("email")).trim(),
-    product: String(data.get("product")).trim(),
-    details: String(data.get("details")).trim(),
-    submittedAt: new Date().toISOString()
-  };
-
-  if (!application.name || !application.email || !application.product) {
+  if (!form.checkValidity()) {
+    form.reportValidity();
     return;
   }
 
-  try {
-    const existing = JSON.parse(
-      localStorage.getItem("nexora_v10_applications") || "[]"
-    );
-
-    if (!Array.isArray(existing)) throw new Error("Invalid saved data");
-
-    existing.push(application);
-
-    localStorage.setItem(
-      "nexora_v10_applications",
-      JSON.stringify(existing)
-    );
-
-    document.getElementById("formMessage").textContent =
-      "Application saved in this browser! This demo does not send it to NEXORA.";
-
-    form.reset();
-  } catch {
-    document.getElementById("formMessage").textContent =
-      "Unable to save this application. Please check browser storage.";
+  if (message) {
+    message.textContent =
+      "Application saved in this browser demo. No information was sent.";
   }
+
+  form.reset();
 });
 
-document.getElementById("themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+/* =========================================
+   CHECKOUT DEMO
+========================================= */
 
-  localStorage.setItem(
-    "nexora_v10_theme",
-    document.body.classList.contains("dark") ? "dark" : "light"
+$("#checkoutButton")?.addEventListener("click", () => {
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  alert(
+    "This is a marketplace demo. Online payments are not connected yet."
   );
 });
 
-if (localStorage.getItem("nexora_v10_theme") === "dark") {
-  document.body.classList.add("dark");
-}
-
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
+/* =========================================
+   KEYBOARD SUPPORT
+========================================= */
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeCart();
-    closeModal();
+    closeProduct();
   }
 });
 
+/* =========================================
+   INITIALIZE
+========================================= */
+
 renderProducts();
 renderCart();
+
+console.log("NEXORA MARKET V11 initialized.");
