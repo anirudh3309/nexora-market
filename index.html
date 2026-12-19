@@ -4,180 +4,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover, buy and sell unique products on NEXORA MARKET.">
-  <title>NEXORA MARKET — Discover Something Different</title>
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="NEXORA MARKET — discover unique products from independent sellers.">
+  <title>NEXORA MARKET | Discover More</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <div class="announcement">
-    <span>THE MARKETPLACE FOR WHAT'S NEXT</span>
-    <span>BUILT TO DISCOVER. MADE TO SELL.</span>
+    <span>THE NEXT GENERATION MARKETPLACE</span>
+    <span>DISCOVER SOMETHING DIFFERENT <span class="announcement-arrow">↗</span></span>
   </div>
 
-  <header class="header">
-    <a href="#" class="logo">NEXORA<span>.</span></a>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">N</span>
+      <span>NEXORA<span class="brand-dot">.</span></span>
+    </a>
 
-    <nav class="nav">
-      <a href="#marketplace">Explore</a>
-      <a href="#sell">Sell with us</a>
-      <a href="#about">About</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#marketplace">Marketplace</a>
+      <a href="#categories">Categories</a>
+      <a href="#sell">Become a seller</a>
     </nav>
 
-    <button class="bag-button" id="openCart">
-      BAG <span id="cartCount">0</span>
-    </button>
+    <div class="header-actions">
+      <a class="sell-link" href="#sell">Start selling <span>↗</span></a>
+      <button class="cart-trigger" id="openCart" aria-label="Open shopping cart">
+        <span class="cart-icon">Bag</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Toggle menu">☰</button>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="live-dot"></span> A NEW WAY TO DISCOVER</div>
-        <h1>Find your<br>next <span>something.</span></h1>
-        <p>Discover products worth talking about. Shop independent sellers and find things you didn't know you needed.</p>
-        <div class="hero-actions">
-          <a href="#marketplace" class="button button-primary">Explore marketplace ↗</a>
-          <a href="#sell" class="button button-outline">Start selling</a>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> A MARKETPLACE BUILT FOR DISCOVERY</div>
+        <h1>Good finds.<br>Great <span>stories.</span></h1>
+        <p class="hero-description">
+          Explore products, discover independent sellers and find your next favourite thing. Everything starts with a discovery.
+        </p>
+        <div class="hero-buttons">
+          <a href="#marketplace" class="button button-dark">Explore marketplace <span>↗</span></a>
+          <a href="#sell" class="text-link">Become a seller <span>↗</span></a>
         </div>
-        <div class="hero-note">INDEPENDENT FINDS. FRESH DISCOVERIES.</div>
+        <div class="hero-footnote">
+          <span class="footnote-line"></span>
+          A NEW WAY TO SHOP AND SELL.
+        </div>
       </div>
 
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000" alt="Minimal wristwatch">
-        <div class="floating-card">
-          <span>THE NEXT BIG FIND</span>
-          <strong>Discover differently.</strong>
-          <small>NEXORA MARKET / 001</small>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200" alt="Premium wristwatch product">
+        <div class="hero-image-label">
+          <div>
+            <span>THE ART OF DISCOVERY</span>
+            <strong>Find your next favourite.</strong>
+          </div>
+          <span class="hero-label-number">N° 001</span>
         </div>
-        <div class="hero-number">01 / 04</div>
+        <div class="hero-floating-label">
+          <span class="floating-star">✳</span>
+          <div><strong>Discover more.</strong><small>Shop the unexpected.</small></div>
+        </div>
       </div>
     </section>
 
-    <div class="ticker">
-      <div>DISCOVER <span>✳</span> SHOP <span>✳</span> SELL <span>✳</span> REPEAT <span>✳</span> DISCOVER <span>✳</span> SHOP <span>✳</span> SELL <span>✳</span> REPEAT <span>✳</span></div>
-    </div>
+    <section class="trust-strip">
+      <div><span>01</span> DISCOVER UNIQUE FINDS</div>
+      <div><span>02</span> EXPLORE NEW BRANDS</div>
+      <div><span>03</span> SUPPORT INDEPENDENT SELLERS</div>
+      <div><span>04</span> SHOP YOUR WAY</div>
+    </section>
 
-    <section class="marketplace section" id="marketplace">
-      <div class="section-heading">
+    <section class="market-section" id="marketplace">
+      <div class="section-top">
         <div>
-          <div class="eyebrow">CURATED FOR THE CURIOUS</div>
+          <div class="eyebrow">THE NEXORA COLLECTION</div>
           <h2>Explore the <span>market.</span></h2>
+          <p class="section-description">A collection of interesting finds, selected for curious minds.</p>
         </div>
-        <p>Good finds. Fresh ideas.<br>One place to discover them.</p>
+        <span class="collection-index">COLLECTION / 001</span>
       </div>
 
-      <div class="market-controls">
-        <div class="search-box">
-          <span>⌕</span>
-          <input type="search" id="searchInput" placeholder="Search products...">
+      <div class="category-section" id="categories">
+        <div class="category-heading">
+          <span>EXPLORE CATEGORIES</span>
+          <span>FIND YOUR INTEREST</span>
         </div>
+        <div class="category-list" id="filters">
+          <button class="category-chip active" data-category="All">All products</button>
+          <button class="category-chip" data-category="Tech">Technology</button>
+          <button class="category-chip" data-category="Fashion">Fashion</button>
+          <button class="category-chip" data-category="Lifestyle">Lifestyle</button>
+          <button class="category-chip" data-category="Accessories">Accessories</button>
+        </div>
+      </div>
 
-        <div class="filters" id="filters">
-          <button class="filter active" data-category="All">All</button>
-          <button class="filter" data-category="Tech">Tech</button>
-          <button class="filter" data-category="Fashion">Fashion</button>
-          <button class="filter" data-category="Lifestyle">Lifestyle</button>
-          <button class="filter" data-category="Accessories">Accessories</button>
+      <div class="catalog-toolbar">
+        <div class="search-field">
+          <span>⌕</span>
+          <input type="search" id="searchInput" placeholder="Search products, categories..." aria-label="Search products">
+        </div>
+        <div class="sort-field">
+          <label for="sortSelect">SORT BY</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
         </div>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
-      <div class="empty-state" id="emptyState" hidden>No products found. Try another search.</div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>✳</span>
+        <h3>No products found.</h3>
+        <p>Try a different search or category.</p>
+      </div>
     </section>
 
     <section class="seller-section" id="sell">
-      <div class="seller-intro">
-        <div class="eyebrow">YOUR IDEAS DESERVE A MARKET</div>
-        <h2>Have something<br><span>worth selling?</span></h2>
-        <p>Bring your products to NEXORA MARKET. Start with a listing request and introduce your product to the world.</p>
-        <div class="seller-stats">
-          <div><strong>01</strong><small>Share your product</small></div>
-          <div><strong>02</strong><small>Get reviewed</small></div>
-          <div><strong>03</strong><small>Get discovered</small></div>
+      <div class="seller-copy">
+        <div class="eyebrow">FOR THE PEOPLE WHO CREATE</div>
+        <h2>Your product.<br>Your story.<br><span>Your market.</span></h2>
+        <p>Have something worth sharing? Introduce your product to NEXORA MARKET. We're building a place for independent sellers and fresh ideas.</p>
+        <div class="seller-points">
+          <div><span>01</span><p>Introduce your product</p></div>
+          <div><span>02</span><p>Submit your application</p></div>
+          <div><span>03</span><p>Get discovered</p></div>
         </div>
       </div>
 
       <form class="seller-form" id="sellerForm">
-        <div class="form-top">
-          <span>SELLER STUDIO</span>
-          <span>APPLICATION / 001</span>
+        <div class="form-heading">
+          <div><span class="eyebrow">NEXORA SELLER STUDIO</span><h3>Let's get started.</h3></div>
+          <span class="form-number">FORM / 001</span>
         </div>
-        <h3>Submit a product.</h3>
-        <p>Fill in the details to create a demo listing request.</p>
 
         <label for="sellerName">YOUR NAME</label>
-        <input id="sellerName" type="text" placeholder="Enter your name" required>
+        <input id="sellerName" type="text" maxlength="70" placeholder="Your full name" required>
 
         <label for="sellerProduct">PRODUCT NAME</label>
-        <input id="sellerProduct" type="text" placeholder="What are you selling?" required>
+        <input id="sellerProduct" type="text" maxlength="90" placeholder="What are you selling?" required>
 
-        <label for="sellerPrice">PRICE (₹)</label>
-        <input id="sellerPrice" type="number" min="1" placeholder="Enter price" required>
+        <div class="form-row">
+          <div>
+            <label for="sellerPrice">PRICE (₹)</label>
+            <input id="sellerPrice" type="number" min="1" max="10000000" placeholder="e.g. 999" required>
+          </div>
+          <div>
+            <label for="sellerCategory">CATEGORY</label>
+            <select id="sellerCategory" required>
+              <option value="">Choose</option>
+              <option>Tech</option>
+              <option>Fashion</option>
+              <option>Lifestyle</option>
+              <option>Accessories</option>
+            </select>
+          </div>
+        </div>
 
-        <label for="sellerCategory">CATEGORY</label>
-        <select id="sellerCategory" required>
-          <option value="">Choose category</option>
-          <option>Tech</option>
-          <option>Fashion</option>
-          <option>Lifestyle</option>
-          <option>Accessories</option>
-        </select>
+        <label for="sellerEmail">EMAIL ADDRESS</label>
+        <input id="sellerEmail" type="email" maxlength="120" placeholder="you@example.com" required>
 
-        <label for="sellerContact">CONTACT EMAIL</label>
-        <input id="sellerContact" type="email" placeholder="you@example.com" required>
-
-        <button class="button button-primary full-button" type="submit">Submit listing request ↗</button>
-        <small class="form-note">Demo only. Your request is saved in this browser, not sent to a server.</small>
-        <p id="sellerMessage" class="seller-message" aria-live="polite"></p>
+        <button class="button button-dark submit-button" type="submit">Submit application <span>↗</span></button>
+        <p class="form-disclaimer">Demo application only. Your details are saved locally in this browser and are not sent to NEXORA.</p>
+        <p class="form-message" id="sellerMessage" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="bottom-cta" id="about">
-      <div class="eyebrow">THE FUTURE IS A MARKETPLACE</div>
-      <h2>Make your next<br>find <span>count.</span></h2>
-      <a href="#marketplace" class="button button-primary">Discover NEXORA ↗</a>
+    <section class="closing-section">
+      <div class="eyebrow">THE WORLD IS FULL OF GOOD FINDS</div>
+      <h2>Stay curious.<br><span>Discover more.</span></h2>
+      <a href="#marketplace" class="button button-dark">Explore NEXORA <span>↗</span></a>
+      <div class="closing-decoration">N.</div>
     </section>
   </main>
 
   <footer class="footer">
-    <a href="#" class="logo">NEXORA<span>.</span></a>
-    <p>DISCOVER SOMETHING DIFFERENT.</p>
-    <span>© 2026 NEXORA TECHNOLOGIES</span>
+    <div class="footer-main">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA<span class="brand-dot">.</span></span></a>
+      <p>A marketplace for the next generation of discovery.</p>
+      <a href="#marketplace">Explore marketplace ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXORA TECHNOLOGIES</span>
+      <span>BUILT FOR WHAT'S NEXT.</span>
+      <a href="#sell">SELL WITH NEXORA ↗</a>
+    </div>
   </footer>
 
-  <!-- PRODUCT DETAILS MODAL -->
-  <div class="product-modal-backdrop" id="productModal">
-    <div class="product-modal">
-      <button class="modal-close" id="closeProductModal" aria-label="Close">×</button>
-      <div class="modal-image">
-        <img id="modalImage" src="" alt="Product image">
-      </div>
-      <div class="modal-content">
+  <!-- PRODUCT DETAILS -->
+  <div class="modal-backdrop" id="productModal">
+    <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="closeProductModal" aria-label="Close product details">×</button>
+      <div class="modal-image"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-information">
         <span class="eyebrow" id="modalCategory">CATEGORY</span>
         <h2 id="modalName">Product name</h2>
-        <p id="modalDescription">Discover this product on NEXORA MARKET.</p>
-        <div class="modal-price" id="modalPrice">₹0</div>
-        <button class="button button-primary" id="modalAddButton">Add to bag ↗</button>
-        <small>Demo marketplace · No real checkout</small>
+        <p id="modalDescription"></p>
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="button button-dark" id="modalAddButton">Add to bag ↗</button>
+        <small>Demo marketplace. No real checkout.</small>
       </div>
-    </div>
+    </section>
   </div>
 
-  <!-- CART DRAWER -->
+  <!-- SHOPPING CART -->
   <div class="cart-backdrop" id="cartOverlay">
-    <aside class="cart-drawer">
+    <aside class="cart-drawer" aria-label="Shopping bag">
       <div class="cart-header">
-        <h2>Your bag <span id="cartHeadingCount">(0)</span></h2>
-        <button id="closeCart" class="modal-close">×</button>
+        <div><span class="eyebrow">YOUR SELECTION</span><h2>Your bag <span id="cartHeadingCount">(0)</span></h2></div>
+        <button class="modal-close" id="closeCart" aria-label="Close shopping bag">×</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
       <div class="cart-footer">
-        <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
-        <button class="button button-primary full-button" id="checkoutButton">Demo checkout</button>
-        <small>This is a demo. No real payment is collected.</small>
+        <div class="cart-total"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+        <button class="button button-dark checkout-button" id="checkoutButton">Continue <span>↗</span></button>
+        <p>Demo experience. Payment processing is not enabled.</p>
       </div>
     </aside>
   </div>
