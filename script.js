@@ -1,346 +1,335 @@
 
+const $ = id => document.getElementById(id);
+
 const starterProducts = [
   {
     id: 1,
-    name: "Minimalist Timepiece",
-    price: 2499,
+    name: "Minimal Timepiece",
     category: "Accessories",
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85"
+    price: 2499,
+    description: "A clean, modern timepiece designed for everyday style.",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
   },
   {
     id: 2,
-    name: "Essential Streetwear",
-    price: 999,
-    category: "Fashion",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"
+    name: "Urban Headphones",
+    category: "Tech",
+    price: 1899,
+    description: "A modern audio accessory for your everyday playlist.",
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
   },
   {
     id: 3,
-    name: "Studio Headphones",
-    price: 1799,
-    category: "Technology",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
+    name: "Everyday Sneakers",
+    category: "Fashion",
+    price: 2999,
+    description: "A versatile sneaker style for your daily adventures.",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
   },
   {
     id: 4,
-    name: "Everyday Sneakers",
-    price: 2199,
-    category: "Fashion",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"
+    name: "Essential Backpack",
+    category: "Lifestyle",
+    price: 1599,
+    description: "Carry your everyday essentials in a simple, practical design.",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700"
   },
   {
     id: 5,
-    name: "Modern Backpack",
-    price: 1499,
+    name: "Modern Sunglasses",
     category: "Accessories",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85"
+    price: 999,
+    description: "A statement accessory to complete your look.",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
   },
   {
     id: 6,
-    name: "Wireless Audio",
+    name: "Desk Essentials",
+    category: "Lifestyle",
     price: 1299,
-    category: "Technology",
-    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=800&q=85"
+    description: "Give your workspace a clean and organised feel.",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
   }
 ];
 
-const PRODUCT_KEY = "nexora_v3_products";
-const CART_KEY = "nexora_v3_cart";
+const savedProducts = JSON.parse(localStorage.getItem("nexoraProducts") || "[]");
+let products = [...starterProducts, ...savedProducts];
 
-function readStorage(key, fallback) {
-  try {
-    const data = JSON.parse(localStorage.getItem(key));
-    return data ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-let customProducts = readStorage(PRODUCT_KEY, []);
-let cart = readStorage(CART_KEY, []);
-let products = [...starterProducts, ...customProducts];
+let cart = JSON.parse(localStorage.getItem("nexoraCart") || "[]");
 let activeCategory = "All";
-
-const $ = id => document.getElementById(id);
-
-function saveData() {
-  localStorage.setItem(PRODUCT_KEY, JSON.stringify(customProducts));
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
+let selectedProductId = null;
 
 function formatPrice(price) {
   return "₹" + Number(price).toLocaleString("en-IN");
 }
 
-function renderProducts() {
-  const search = $("searchInput").value.trim().toLowerCase();
+function saveCart() {
+  localStorage.setItem("nexoraCart", JSON.stringify(cart));
+}
 
-  const visibleProducts = products.filter(product => {
+function renderProducts() {
+  const search = $("searchInput").value.toLowerCase();
+
+  const filtered = products.filter(product => {
     const matchesCategory =
-      activeCategory === "All" ||
-      product.category === activeCategory;
+      activeCategory === "All" || product.category === activeCategory;
 
     const matchesSearch =
-      product.name.toLowerCase().includes(search);
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
 
     return matchesCategory && matchesSearch;
   });
 
-  $("productGrid").innerHTML = "";
-  $("emptyMessage").hidden = visibleProducts.length > 0;
-
-  $("resultLabel").textContent =
-    String(visibleProducts.length).padStart(2, "0") + " / PRODUCTS";
-
-  visibleProducts.forEach((product, index) => {
-    const card = document.createElement("article");
-    card.className = "product-card";
-
-    const image = escapeHTML(product.image || "");
-
-    card.innerHTML = `
+  $("productGrid").innerHTML = filtered.map(product => `
+    <article class="product-card">
       <div class="product-image">
-        <img
-          src="${image}"
-          alt="${escapeHTML(product.name)}"
-          loading="lazy"
-          onerror="this.style.display='none';this.nextElementSibling.hidden=false"
-        >
-        <div class="product-image-fallback" hidden>✳</div>
-        <span class="product-badge">${index < 3 ? "NEXORA FIND" : "DISCOVER"}</span>
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <span class="product-tag">NEXORA FIND</span>
       </div>
       <div class="product-info">
-        <span class="product-category">${escapeHTML(product.category)}</span>
-        <h3>${escapeHTML(product.name)}</h3>
+        <span class="product-category">${product.category.toUpperCase()}</span>
+        <h3>${product.name}</h3>
+        <p class="product-description">${product.description}</p>
         <div class="product-bottom">
           <span class="product-price">${formatPrice(product.price)}</span>
           <button class="add-button" data-add="${product.id}">ADD +</button>
         </div>
       </div>
-    `;
+    </article>
+  `).join("");
 
-    $("productGrid").appendChild(card);
-  });
+  $("emptyState").hidden = filtered.length !== 0;
 }
 
-function renderCart() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+function updateCartCount() {
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
   $("cartCount").textContent = count;
-
-  let total = 0;
-  $("cartItems").innerHTML = "";
-
-  if (cart.length === 0) {
-    $("cartItems").innerHTML =
-      `<div class="cart-empty">Your bag is waiting for its first find. ✳</div>`;
-  }
-
-  cart.forEach(item => {
-    const product = products.find(p => p.id === item.id);
-    if (!product) return;
-
-    total += product.price * item.quantity;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    row.innerHTML = `
-      <div>
-        <strong>${escapeHTML(product.name)}</strong>
-        <small>${formatPrice(product.price)} each</small>
-        <br>
-        <button class="remove-item" data-remove="${product.id}">REMOVE</button>
-      </div>
-      <div class="quantity-control">
-        <button data-minus="${product.id}" aria-label="Decrease quantity">−</button>
-        <span>${item.quantity}</span>
-        <button data-plus="${product.id}" aria-label="Increase quantity">+</button>
-      </div>
-    `;
-
-    $("cartItems").appendChild(row);
-  });
-
-  $("cartTotal").textContent = formatPrice(total);
-  saveData();
+  $("cartHeadingCount").textContent = `(${count})`;
 }
 
 function addToCart(id) {
-  const item = cart.find(entry => entry.id === id);
+  const product = products.find(item => item.id === id);
+  if (!product) return;
 
-  if (item) {
-    item.quantity++;
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
   } else {
     cart.push({ id, quantity: 1 });
   }
 
+  saveCart();
   renderCart();
 }
 
-function updateQuantity(id, change) {
-  const item = cart.find(entry => entry.id === id);
-  if (!item) return;
+function renderCart() {
+  updateCartCount();
 
-  item.quantity += change;
+  const cartItems = $("cartItems");
 
-  if (item.quantity <= 0) {
-    cart = cart.filter(entry => entry.id !== id);
+  if (!cart.length) {
+    cartItems.innerHTML = '<p class="cart-empty">Your bag is currently empty.</p>';
+    $("cartTotal").textContent = formatPrice(0);
+    return;
   }
 
-  renderCart();
+  let total = 0;
+
+  cartItems.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return "";
+
+    total += product.price * item.quantity;
+
+    return `
+      <div class="cart-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div>
+          <h4>${product.name}</h4>
+          <p>${formatPrice(product.price)} × ${item.quantity}</p>
+        </div>
+        <button class="remove-item" data-remove="${product.id}" aria-label="Remove item">×</button>
+      </div>
+    `;
+  }).join("");
+
+  $("cartTotal").textContent = formatPrice(total);
 }
 
 function openCart() {
   $("cartOverlay").classList.add("open");
-  document.body.classList.add("cart-open");
 }
 
 function closeCart() {
   $("cartOverlay").classList.remove("open");
-  document.body.classList.remove("cart-open");
 }
 
-// Product search
+// Product details
+
+function openProductDetails(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  selectedProductId = id;
+
+  $("modalName").textContent = product.name;
+  $("modalCategory").textContent = product.category;
+  $("modalPrice").textContent = formatPrice(product.price);
+  $("modalDescription").textContent =
+    product.description || "Discover something different with NEXORA MARKET.";
+
+  $("modalImage").src = product.image || "";
+  $("modalImage").alt = product.name;
+
+  $("productModal").classList.add("open");
+}
+
+function closeProductDetails() {
+  $("productModal").classList.remove("open");
+}
+
+// Product click and add button
+
+$("productGrid").addEventListener("click", event => {
+  const addButton = event.target.closest("[data-add]");
+
+  if (addButton) {
+    event.stopPropagation();
+
+    addToCart(Number(addButton.dataset.add));
+
+    addButton.textContent = "ADDED ✓";
+    setTimeout(() => {
+      addButton.textContent = "ADD +";
+    }, 1000);
+
+    return;
+  }
+
+  const card = event.target.closest(".product-card");
+  if (!card) return;
+
+  const button = card.querySelector("[data-add]");
+  if (button) {
+    openProductDetails(Number(button.dataset.add));
+  }
+});
+
+// Product modal controls
+
+$("closeProductModal").addEventListener("click", closeProductDetails);
+
+$("productModal").addEventListener("click", event => {
+  if (event.target === $("productModal")) {
+    closeProductDetails();
+  }
+});
+
+$("modalAddButton").addEventListener("click", () => {
+  if (selectedProductId === null) return;
+
+  addToCart(selectedProductId);
+  closeProductDetails();
+  openCart();
+});
+
+// Search
+
 $("searchInput").addEventListener("input", renderProducts);
 
-// Category filtering
+// Category filters
+
 $("filters").addEventListener("click", event => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
 
   activeCategory = button.dataset.category;
 
-  document.querySelectorAll(".category").forEach(category => {
-    category.classList.toggle("active", category === button);
+  document.querySelectorAll(".filter").forEach(filter => {
+    filter.classList.remove("active");
   });
 
+  button.classList.add("active");
   renderProducts();
 });
 
-// Add products
-$("productGrid").addEventListener("click", event => {
-  const button = event.target.closest("[data-add]");
-  if (!button) return;
-
-  addToCart(Number(button.dataset.add));
-
-  const original = button.textContent;
-  button.textContent = "ADDED ✓";
-
-  setTimeout(() => {
-    button.textContent = original;
-  }, 1000);
-});
-
 // Cart controls
-$("cartButton").addEventListener("click", openCart);
+
+$("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 
 $("cartOverlay").addEventListener("click", event => {
   if (event.target === $("cartOverlay")) closeCart();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeCart();
-});
-
 $("cartItems").addEventListener("click", event => {
-  const plus = event.target.closest("[data-plus]");
-  const minus = event.target.closest("[data-minus]");
-  const remove = event.target.closest("[data-remove]");
+  const removeButton = event.target.closest("[data-remove]");
+  if (!removeButton) return;
 
-  if (plus) updateQuantity(Number(plus.dataset.plus), 1);
-  if (minus) updateQuantity(Number(minus.dataset.minus), -1);
+  const id = Number(removeButton.dataset.remove);
 
-  if (remove) {
-    const id = Number(remove.dataset.remove);
-    cart = cart.filter(item => item.id !== id);
-    renderCart();
-  }
-});
+  cart = cart.filter(item => item.id !== id);
 
-// Seller listing
-$("sellForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const name = $("productName").value.trim();
-  const price = Number($("productPrice").value);
-  const category = $("productCategory").value;
-  const image = $("productImage").value.trim();
-
-  if (!name || !Number.isFinite(price) || price <= 0) {
-    alert("Please enter a valid product name and price.");
-    return;
-  }
-
-  if (image) {
-    try {
-      const parsed = new URL(image);
-      if (!["http:", "https:"].includes(parsed.protocol)) {
-        throw new Error("Invalid image URL");
-      }
-    } catch {
-      alert("Please enter a valid image URL beginning with https://");
-      return;
-    }
-  }
-
-  const product = {
-    id: Date.now(),
-    name,
-    price,
-    category,
-    image
-  };
-
-  customProducts.push(product);
-  products.push(product);
-  saveData();
-
-  event.target.reset();
-
-  activeCategory = "All";
-  document.querySelectorAll(".category").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.category === "All"
-    );
-  });
-
-  renderProducts();
-
-  $("shop").scrollIntoView({ behavior: "smooth" });
-  alert("Your demo listing has been published!");
+  saveCart();
+  renderCart();
 });
 
 // Demo checkout
+
 $("checkoutButton").addEventListener("click", () => {
-  alert(
-    "Thank you for exploring NEXORA MARKET!\n\nThis is a demo. No orders or payments can currently be placed."
+  if (!cart.length) {
+    alert("Your bag is empty!");
+    return;
+  }
+
+  alert("Welcome to NEXORA MARKET! This is a demo checkout. Real payments are not enabled.");
+});
+
+// Seller application
+
+$("sellerForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const seller = {
+    id: Date.now(),
+    name: $("sellerName").value.trim(),
+    product: $("sellerProduct").value.trim(),
+    price: Number($("sellerPrice").value),
+    category: $("sellerCategory").value,
+    email: $("sellerContact").value.trim()
+  };
+
+  if (!seller.name || !seller.product || !seller.price || !seller.category || !seller.email) {
+    $("sellerMessage").textContent = "Please complete all fields.";
+    return;
+  }
+
+  const applications = JSON.parse(
+    localStorage.getItem("nexoraApplications") || "[]"
   );
+
+  applications.push(seller);
+
+  localStorage.setItem("nexoraApplications", JSON.stringify(applications));
+
+  $("sellerMessage").textContent =
+    "Application saved in this browser! This is a demo request.";
+
+  $("sellerForm").reset();
 });
 
-// Mobile navigation
-$("menuButton").addEventListener("click", () => {
-  $("nav").classList.toggle("open");
+// Escape key
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeProductDetails();
+    closeCart();
+  }
 });
 
-document.querySelectorAll(".nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    $("nav").classList.remove("open");
-  });
-});
+// Start website
 
-// Initial page
 renderProducts();
 renderCart();
