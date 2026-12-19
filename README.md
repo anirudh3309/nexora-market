@@ -1,32 +1,28 @@
 
 # NEXORA MARKET
 
-A premium dark-themed marketplace frontend by NEXORA TECHNOLOGIES.
+A modern marketplace frontend built by NEXORA TECHNOLOGIES.
 
 ## Features
-- Responsive premium storefront
-- Product search and category filters
-- Product photography
-- Shopping cart and quantity management
-- Demo seller product listings
-- Browser localStorage persistence
 
-## Technologies
-- HTML5
-- CSS3
+- Modern responsive design
+- Product discovery
+- Search and category filters
+- Product details popup
+- Shopping bag
+- Demo seller application form
+- Browser localStorage
+
+## Technology
+
+- HTML
+- CSS
 - JavaScript
-- GitHub Pages
 
-## Project structure
-- index.html — Website structure
-- style.css — Design and responsive styling
-- script.js — Marketplace functionality
+## Project status
 
-## Run locally
-Open index.html in a modern browser.
+Frontend demo. Real accounts, seller verification, shared product listings, backend storage and online payments are not yet implemented.
 
-## Important
-This is a frontend demonstration project. It does not include a backend, shared listings, customer accounts, real orders or payment processing.
+## Developer
 
-## Created by
 NEXORA TECHNOLOGIES
