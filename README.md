@@ -1,28 +1,43 @@
 
 # NEXORA MARKET
 
-A modern marketplace frontend built by NEXORA TECHNOLOGIES.
+### Discover More. Buy Better. Sell Smarter.
+
+NEXORA MARKET is a modern marketplace frontend developed by NEXORA TECHNOLOGIES.
 
 ## Features
 
-- Modern responsive design
-- Product discovery
-- Search and category filters
-- Product details popup
-- Shopping bag
-- Demo seller application form
-- Browser localStorage
+- Premium responsive storefront
+- Product search
+- Category filtering
+- Product sorting
+- Product detail modal
+- Shopping cart
+- Quantity management
+- Seller application form
+- Browser-based local storage
 
-## Technology
+## Technology Stack
 
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
+- Google Fonts
 
-## Project status
+## Project Structure
 
-Frontend demo. Real accounts, seller verification, shared product listings, backend storage and online payments are not yet implemented.
+nexora-market/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
 
-## Developer
+## Current Project Status
+
+Frontend prototype.
+
+The current version uses browser local storage. It does not yet include shared user accounts, server-side product management, seller authentication or real payment processing.
+
+## Developed by
 
 NEXORA TECHNOLOGIES
